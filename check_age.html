@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>age_check</title>
+</head>
+<body>
+  <script>
+  
+    let user = {
+      name: "Alice",
+      age: 22,
+      isAdmin: true
+    };
+
+ 
+    document.getElementById('userName').textContent = user.name;
+    document.getElementById('userAge').textContent = user.age;
+    document.getElementById('userAdmin').textContent = user.isAdmin ? "Yes" : "No";
+
+    function checkAccess() {
+     
+      let hasAge = "age" in user;
+
+      
+      console.log("Does age exist in user object?", hasAge);
+
+      
+      let result = (hasAge && user.age >= 18 && user.isAdmin) ? "Access Granted" : "Access Denied";
+
+      
+      document.getElementById('result').textContent = result;
+
+      
+      delete user.age;
+
+      
+      document.getElementById('userAge').textContent = "Deleted";
+    }
+  </script>
+
+</body>
+</html>
